@@ -1,6 +1,6 @@
 # Green roofs at PGIMER, Chandigarh
 
-An EPA SWMM model that asks how much rain green roofs could keep out of the storm drains on the PGIMER hospital campus in Sector 12, Chandigarh. It covers 26 rooftops (about 9 hectares) through the 2024 monsoon, 1 June to 1 October.
+An EPA SWMM model that asks how much rain green roofs could keep out of the storm drains on the PGIMER hospital campus in Sector 12, Chandigarh. It covers 26 rooftops (about 9 hectares) and seven monsoons of hourly rain, June to September 2011 to 2017.
 
 This was a 7th semester B.Tech major project in civil engineering at Punjab Engineering College, August to December 2025, by a team of two supervised by Mohit Kumar. It is a teaching exercise. The results were never checked against measured flow.
 
@@ -23,27 +23,32 @@ This was a 7th semester B.Tech major project in civil engineering at Punjab Engi
 
 ## Results
 
-The rain record gives daily totals, so the model was run with two rain shapes: each day's rain falling within 6 hours, and spread evenly over 24 hours.
+![Flow out of the drains with bare and green roofs, 2011 to 2017](docs/outflow.svg)
 
-![Flow out of the drains with bare and green roofs](docs/outflow.svg)
+Outflow is in million litres and peak flow in m³/s.
 
-| 1 June to 1 October 2024, 624 mm of rain | Bare roofs | Green roofs | Change |
-|---|---|---|---|
-| Outflow, rain within 6 hours | 44.1 million L | 37.2 million L | −16% |
-| Outflow, rain over 24 hours | 40.5 million L | 43.4 million L | +7% |
-| Peak flow, rain within 6 hours | 0.538 m³/s | 0.528 m³/s | −2% |
-| Peak flow, rain over 24 hours | 0.132 m³/s | 0.135 m³/s | +2% |
-| Flooding | None | None | None |
+| Year | Rain | Outflow, bare | Outflow, green | Change | Peak, bare | Peak, green | Change |
+|---|---|---|---|---|---|---|---|
+| 2011 | 796 mm | 58.9 | 49.1 | −17% | 0.52 | 0.44 | −15% |
+| 2012 | 711 mm | 53.0 | 47.1 | −11% | 0.80 | 0.54 | −32% |
+| 2013 | 814 mm | 58.9 | 49.1 | −17% | 0.69 | 0.45 | −35% |
+| 2014 | 326 mm | 23.4 | 19.5 | −17% | 0.41 | 0.20 | −51% |
+| 2015 | 526 mm | 38.3 | 30.5 | −20% | 0.87 | 0.50 | −43% |
+| 2016 | 482 mm | 33.6 | 24.4 | −27% | 0.54 | 0.20 | −62% |
+| 2017 | 478 mm | 35.1 | 27.8 | −21% | 0.93 | 0.72 | −22% |
+| All years | 4134 mm | 301.2 | 247.3 | −18% | | | |
 
-- **Green roofs helped when the rain came in shorter spells.** The soil could dry between storms and take up the next one.
-- **They did not help with slow, all-day rain.** The soil stayed wet, and slightly more water reached the drains than from bare roofs.
-- **Peak flow barely changed** in either case.
+- **Green roofs cut the outflow in every year**, by 11% to 27%.
+- **They cut the highest flow too**, by 15% to 62%.
+- **No drains flooded** in either case.
+- **Hourly rain matters.** With each day's rain spread evenly over 24 hours, the soil gets little time to dry, and the same seven monsoons show 5% more outflow instead of 18% less.
 
 ## Limits
 
-- Daily rain can't settle how much green roofs help. Hourly rainfall is needed for a firm answer.
+- These are simulated results, not checked against measured flow.
 - The pipe network is simplified and is not the real PGIMER drain layout.
 - Every roof is assumed to be fully covered.
+- Five days of rain are missing from the 2017 record and were counted as dry.
 
 ## Run it
 
@@ -57,7 +62,7 @@ python run.py --rain my_rain.csv
 
 Each run compares bare roofs with green roofs. Results go to `output/`.
 
-**The 2024 rainfall is not included**, because it may not be free to share. The repository comes with `data/sample_rain.csv`, which is **made-up rain** so the model can run. It will not give the numbers above. To use real data, supply a CSV with the columns `date` and `rain_mm` for daily rain, or `time` and `rain_mm` for hourly rain.
+**The rainfall record is not included**, because it may not be free to share. The repository comes with `data/sample_rain.csv`, which is **made-up rain** so the model can run. It will not give the numbers above. To use real data, supply a CSV with the columns `date` and `rain_mm` for daily rain, or `time` and `rain_mm` for hourly rain.
 
 ## Files
 
