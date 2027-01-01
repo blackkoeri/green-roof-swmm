@@ -1,0 +1,11 @@
+# Real rainfall, reports and model output stay out of the repository.
+private/
+output/
+*.out
+*.rpt
+*.docx
+*.pdf
+*.xlsx
+*.dat
+__pycache__/
+.venv/

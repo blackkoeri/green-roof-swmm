@@ -1,0 +1,469 @@
+[TITLE]
+;;Project Title/Notes
+PGI SWMM Model (v2 - expanded subcatchment fields)
+
+[OPTIONS]
+;;Option             Value
+FLOW_UNITS           CMS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+LINK_OFFSETS         DEPTH
+MIN_SLOPE            0.000001
+ALLOW_PONDING        NO
+SKIP_STEADY_STATE    NO
+
+START_DATE           06/01/2024
+START_TIME           00:00:00
+REPORT_START_DATE    06/01/2024
+REPORT_START_TIME    00:00:00
+END_DATE             10/01/2024
+END_TIME             00:00:00
+SWEEP_START          1/1
+SWEEP_END            12/31
+DRY_DAYS             0
+REPORT_STEP          00:15:00
+WET_STEP             00:05:00
+DRY_STEP             01:00:00
+ROUTING_STEP         0:00:20 
+RULE_STEP            00:00:00
+
+INERTIAL_DAMPING     PARTIAL
+NORMAL_FLOW_LIMITED  BOTH
+FORCE_MAIN_EQUATION  H-W
+VARIABLE_STEP        0.75
+LENGTHENING_STEP     0
+MIN_SURFAREA         0
+MAX_TRIALS           0
+HEAD_TOLERANCE       0
+SYS_FLOW_TOL         5
+LAT_FLOW_TOL         5
+MINIMUM_STEP         0.5
+THREADS              1
+
+[EVAPORATION]
+;;Data Source    Parameters
+;;-------------- ----------------
+MONTHLY          1.4    1.96   2.8    3.64   4.55   4.2    3.36   3.08   2.80   2.24   1.68   1.26  
+DRY_ONLY         NO
+
+[RAINGAGES]
+;;Name           Format    Interval SCF      Source    
+;;-------------- --------- ------ ------ ----------
+rg_monsoon_2024  INTENSITY 3:00     1.0      TIMESERIES ts_monsoon_2024 
+
+[SUBCATCHMENTS]
+;;Name           Rain Gage        Outlet           Area     %Imperv  Width    %Slope   CurbLen  SnowPack        
+;;-------------- ---------------- ---------------- -------- -------- -------- -------- -------- ----------------
+nivedita_hostel  rg_monsoon_2024  j001             0.6331   100.00   79.57    1.00     0.00                     
+kairon_admin_block rg_monsoon_2024  j002             0.1505   100.00   38.79    1.00     0.00                     
+nehru_block_a    rg_monsoon_2024  j003             2.4285   100.00   155.84   1.00     0.00                     
+nehru_hospital   rg_monsoon_2024  j004             0.4643   100.00   68.14    1.00     0.00                     
+apartment_building rg_monsoon_2024  j005             0.2793   100.00   52.85    1.00     0.00                     
+advanced_trauma_centre rg_monsoon_2024  j006             0.2237   100.00   47.30    1.00     0.00                     
+wh1              rg_monsoon_2024  j007             0.0187   100.00   13.67    1.00     0.00                     
+wh2              rg_monsoon_2024  j008             0.0818   100.00   28.60    1.00     0.00                     
+wh_3             rg_monsoon_2024  j009             0.2401   100.00   49.00    1.00     0.00                     
+teachers_flat    rg_monsoon_2024  j010             0.0610   100.00   24.70    1.00     0.00                     
+new_opd          rg_monsoon_2024  j011             0.6539   100.00   80.86    1.00     0.00                     
+advanced_eye_centre rg_monsoon_2024  j012             0.2494   100.00   49.94    1.00     0.00                     
+psychiatry_opd   rg_monsoon_2024  j013             0.1416   100.00   37.63    1.00     0.00                     
+advanced_cardiac_centre rg_monsoon_2024  j014             0.4034   100.00   63.51    1.00     0.00                     
+advanced_paediatric_centre rg_monsoon_2024  j015             0.4116   100.00   64.16    1.00     0.00                     
+sub_post_office_sec_12 rg_monsoon_2024  j016             0.2619   100.00   51.18    1.00     0.00                     
+research_block_a rg_monsoon_2024  j017             0.4423   100.00   66.51    1.00     0.00                     
+dept_of_hospital_engineering rg_monsoon_2024  j018             0.0827   100.00   28.76    1.00     0.00                     
+pgi_building_red_cross rg_monsoon_2024  j019             0.4931   100.00   70.22    1.00     0.00                     
+red_cross_2      rg_monsoon_2024  j020             0.0694   100.00   26.34    1.00     0.00                     
+small_animal_house rg_monsoon_2024  j021             0.0726   100.00   26.94    1.00     0.00                     
+advanced_neuroscience_center rg_monsoon_2024  j022             0.5298   100.00   72.79    1.00     0.00                     
+pgi_audi         rg_monsoon_2024  j023             0.2987   100.00   54.65    1.00     0.00                     
+pgi_building_2   rg_monsoon_2024  j024             0.1390   100.00   37.28    1.00     0.00                     
+pgi_building_3   rg_monsoon_2024  j025             0.0989   100.00   31.45    1.00     0.00                     
+pgi_sbi          rg_monsoon_2024  j026             0.0592   100.00   24.33    1.00     0.00                     
+
+[SUBAREAS]
+;;Subcatchment   N-Imperv   N-Perv     S-Imperv   S-Perv     PctZero    RouteTo    PctRouted 
+;;-------------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+nivedita_hostel  0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+kairon_admin_block 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+nehru_block_a    0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+nehru_hospital   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+apartment_building 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_trauma_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+wh1              0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+wh2              0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+wh_3             0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+teachers_flat    0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+new_opd          0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_eye_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+psychiatry_opd   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_cardiac_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_paediatric_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+sub_post_office_sec_12 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+research_block_a 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+dept_of_hospital_engineering 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_building_red_cross 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+red_cross_2      0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+small_animal_house 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_neuroscience_center 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_audi         0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_building_2   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_building_3   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_sbi          0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+
+[INFILTRATION]
+;;Subcatchment   Param1     Param2     Param3     Param4     Param5    
+;;-------------- ---------- ---------- ---------- ---------- ----------
+nivedita_hostel  75.00      5.00       4.00       7.00       75        
+kairon_admin_block 75.00      5.00       4.00       7.00       75        
+nehru_block_a    75.00      5.00       4.00       7.00       75        
+nehru_hospital   75.00      5.00       4.00       7.00       75        
+apartment_building 75.00      5.00       4.00       7.00       75        
+advanced_trauma_centre 75.00      5.00       4.00       7.00       75        
+wh1              75.00      5.00       4.00       7.00       75        
+wh2              75.00      5.00       4.00       7.00       75        
+wh_3             75.00      5.00       4.00       7.00       75        
+teachers_flat    75.00      5.00       4.00       7.00       75        
+new_opd          75.00      5.00       4.00       7.00       75        
+advanced_eye_centre 75.00      5.00       4.00       7.00       75        
+psychiatry_opd   75.00      5.00       4.00       7.00       75        
+advanced_cardiac_centre 75.00      5.00       4.00       7.00       75        
+advanced_paediatric_centre 75.00      5.00       4.00       7.00       75        
+sub_post_office_sec_12 75.00      5.00       4.00       7.00       75        
+research_block_a 75.00      5.00       4.00       7.00       75        
+dept_of_hospital_engineering 75.00      5.00       4.00       7.00       75        
+pgi_building_red_cross 75.00      5.00       4.00       7.00       75        
+red_cross_2      75.00      5.00       4.00       7.00       75        
+small_animal_house 75.00      5.00       4.00       7.00       75        
+advanced_neuroscience_center 75.00      5.00       4.00       7.00       75        
+pgi_audi         75.00      5.00       4.00       7.00       75        
+pgi_building_2   75.00      5.00       4.00       7.00       75        
+pgi_building_3   75.00      5.00       4.00       7.00       75        
+pgi_sbi          75.00      5.00       4.00       7.00       75        
+
+[LID_CONTROLS]
+;;Name           Type/Layer Parameters
+;;-------------- ---------- ----------
+GR_150           GR
+GR_150           SURFACE    50         0.8        0.015      0.02       5         
+GR_150           SOIL       80         0.45       0.22       0.07       8          0          80        
+GR_150           DRAINMAT   20         0.40       0.015     
+
+[LID_USAGE]
+;;Subcatchment   LID Process      Number  Area       Width      InitSat    FromImp    ToPerv     RptFile                  DrainTo          FromPerv  
+;;-------------- ---------------- ------- ---------- ---------- ---------- ---------- ---------- ------------------------ ---------------- ----------
+nivedita_hostel  GR_150           1       6331.00    79.57          0          0          0          *                        *                0               
+kairon_admin_block GR_150           1       1505.00    38.79          0          0          0          *                        *                0               
+nehru_block_a    GR_150           1       24285.00   155.84          0          0          0          *                        *                0               
+nehru_hospital   GR_150           1       4643.00    68.14          0          0          0          *                        *                0               
+apartment_building GR_150           1       2793.00    52.85          0          0          0          *                        *                0               
+advanced_trauma_centre GR_150           1       2237.00    47.30          0          0          0          *                        *                0               
+wh1              GR_150           1       187.00     13.67          0          0          0          *                        *                0               
+wh2              GR_150           1       818.00     28.60          0          0          0          *                        *                0               
+wh_3             GR_150           1       2401.00    49.00          0          0          0          *                        *                0               
+teachers_flat    GR_150           1       610.00     24.70          0          0          0          *                        *                0               
+new_opd          GR_150           1       6539.00    80.86          0          0          0          *                        *                0               
+advanced_eye_centre GR_150           1       2494.00    49.94          0          0          0          *                        *                0               
+psychiatry_opd   GR_150           1       1416.00    37.63          0          0          0          *                        *                0               
+advanced_cardiac_centre GR_150           1       4034.00    63.51          0          0          0          *                        *                0               
+advanced_paediatric_centre GR_150           1       4116.00    64.16          0          0          0          *                        *                0               
+sub_post_office_sec_12 GR_150           1       2619.00    51.18          0          0          0          *                        *                0               
+research_block_a GR_150           1       4423.00    66.51          0          0          0          *                        *                0               
+dept_of_hospital_engineering GR_150           1       827.00     28.76          0          0          0          *                        *                0               
+pgi_building_red_cross GR_150           1       4931.00    70.22          0          0          0          *                        *                0               
+red_cross_2      GR_150           1       694.00     26.34          0          0          0          *                        *                0               
+small_animal_house GR_150           1       726.00     26.94          0          0          0          *                        *                0               
+advanced_neuroscience_center GR_150           1       5298.00    72.79          0          0          0          *                        *                0               
+pgi_audi         GR_150           1       2987.00    54.65          0          0          0          *                        *                0               
+pgi_building_2   GR_150           1       1390.00    37.28          0          0          0          *                        *                0               
+pgi_building_3   GR_150           1       989.00     31.45          0          0          0          *                        *                0               
+pgi_sbi          GR_150           1       592.00     24.33          0          0          0          *                        *                0               
+
+[JUNCTIONS]
+;;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded   
+;;-------------- ---------- ---------- ---------- ---------- ----------
+j001             0.25       5.00       0.00       0.00       0.00      
+j002             0.25       5.00       0.00       0.00       0.00      
+6                -1.25      5.00       0.00       0.00       0.00      
+j004             0.25       5.00       0.00       0.00       0.00      
+j005             0.25       5.00       0.00       0.00       0.00      
+j006             0.25       5.00       0.00       0.00       0.00      
+j007             0.25       5.00       0.00       0.00       0.00      
+j008             0.25       5.00       0.00       0.00       0.00      
+j009             0.25       5.00       0.00       0.00       0.00      
+j010             0.25       5.00       0.00       0.00       0.00      
+j011             0.25       5.00       0.00       0.00       0.00      
+j012             0.25       5.00       0.00       0.00       0.00      
+j013             0.25       5.00       0.00       0.00       0.00      
+j014             0.25       5.00       0.00       0.00       0.00      
+j015             0.25       5.00       0.00       0.00       0.00      
+j016             0.25       5.00       0.00       0.00       0.00      
+j017             0.25       5.00       0.00       0.00       0.00      
+j018             0.25       5.00       0.00       0.00       0.00      
+j019             0.25       5.00       0.00       0.00       0.00      
+j020             0.25       5.00       0.00       0.00       0.00      
+j021             0.25       5.00       0.00       0.00       0.00      
+j022             0.25       5.00       0.00       0.00       0.00      
+j023             0.25       5.00       0.00       0.00       0.00      
+j024             0.25       5.00       0.00       0.00       0.00      
+j025             0.25       5.00       0.00       0.00       0.00      
+j026             0.25       5.00       0.00       0.00       0.00      
+1                0.00       5.00       0          0          0         
+2                -0.25      5.00       0          0          0         
+3                -0.50      5.00       0          0          0         
+4                -0.75      5.00       0          0          0         
+5                -1.00      5.00       0          0          0         
+j003             0.25       5.00       0          0          0         
+
+[OUTFALLS]
+;;Name           Elevation  Type       Stage Data       Gated    Route To        
+;;-------------- ---------- ---------- ---------------- -------- ----------------
+outfall1         -1.5000    FREE                        NO                       
+
+[CONDUITS]
+;;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow   
+;;-------------- ---------------- ---------------- ---------- ---------- ---------- ---------- ---------- ----------
+1                j023             1                400        0.01       0          0          0          0         
+2                j013             1                400        0.01       0          0          0          0         
+3                j014             2                400        0.01       0          0          0          0         
+4                j012             2                400        0.01       0          0          0          0         
+5                j022             1                400        0.01       0          0          0          0         
+6                j018             2                400        0.01       0          0          0          0         
+7                j026             2                400        0.01       0          0          0          0         
+8                j019             3                400        0.01       0          0          0          0         
+9                j010             3                400        0.01       0          0          0          0         
+10               j011             2                400        0.01       0          0          0          0         
+11               j015             4                400        0.01       0          0          0          0         
+12               4                j009             400        0.01       0          0          0          0         
+13               j001             4                400        0.01       0          0          0          0         
+15               6                j003             400        0.01       0          0          0          0         
+16               j002             5                400        0.01       0          0          0          0         
+17               j004             5                400        0.01       0          0          0          0         
+18               j020             4                400        0.01       0          0          0          0         
+19               j016             5                400        0.01       0          0          0          0         
+20               j017             6                400        0.01       0          0          0          0         
+21               j021             6                400        0.01       0          0          0          0         
+22               j007             4                400        0.01       0          0          0          0         
+23               j005             3                400        0.01       0          0          0          0         
+24               1                2                400        0.01       0          0          0          0         
+25               2                3                400        0.01       0          0          0          0         
+26               4                5                400        0.01       0          0          0          0         
+27               5                6                400        0.01       0          0          0          0         
+28               6                outfall1         400        0.01       0          0          0          0         
+29               3                4                400        0.01       0          0          0          0         
+30               j006             6                400        0.01       0          0          0          0         
+31               j024             2                400        0.01       0          0          0          0         
+32               j025             2                400        0.01       0          0          0          0         
+33               j008             4                400        0.01       0          0          0          0
+
+[XSECTIONS]
+;;Link           Shape        Geom1            Geom2      Geom3      Geom4      Barrels    Culvert   
+;;-------------- ------------ ---------------- ---------- ---------- ---------- ---------- ----------
+1                CIRCULAR     1                0          0          0          1                    
+2                CIRCULAR     1                0          0          0          1                    
+3                CIRCULAR     1                0          0          0          1                    
+4                CIRCULAR     1                0          0          0          1                    
+5                CIRCULAR     1                0          0          0          1                    
+6                CIRCULAR     1                0          0          0          1                    
+7                CIRCULAR     1                0          0          0          1                    
+8                CIRCULAR     1                0          0          0          1                    
+9                CIRCULAR     1                0          0          0          1                    
+10               CIRCULAR     1                0          0          0          1                    
+11               CIRCULAR     1                0          0          0          1                    
+12               CIRCULAR     1                0          0          0          1                    
+13               CIRCULAR     1                0          0          0          1                    
+15               CIRCULAR     1                0          0          0          1                    
+16               CIRCULAR     1                0          0          0          1                    
+17               CIRCULAR     1                0          0          0          1                    
+18               CIRCULAR     1                0          0          0          1                    
+19               CIRCULAR     1                0          0          0          1                    
+20               CIRCULAR     1                0          0          0          1                    
+21               CIRCULAR     1                0          0          0          1                    
+22               CIRCULAR     1                0          0          0          1                    
+23               CIRCULAR     1                0          0          0          1                    
+24               CIRCULAR     1                0          0          0          1                    
+25               CIRCULAR     1                0          0          0          1                    
+26               CIRCULAR     1                0          0          0          1                    
+27               CIRCULAR     1                0          0          0          1                    
+28               CIRCULAR     1                0          0          0          1                    
+29               CIRCULAR     1                0          0          0          1                    
+30               CIRCULAR     1                0          0          0          1                    
+31               CIRCULAR     1                0          0          0          1                    
+32               CIRCULAR     1                0          0          0          1                    
+33               CIRCULAR     1                0          0          0          1
+
+[TIMESERIES]
+;;Name           Date       Time       Value
+;;-------------- ---------- ---------- ----------
+;;RAIN_GOES_HERE (run.py fills this in)
+
+[REPORT]
+;;Reporting Options
+INPUT      YES
+CONTROLS   YES
+AVERAGES   YES
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL
+
+[TAGS]
+
+[MAP]
+DIMENSIONS 76.772 30.759 76.782 30.769
+Units      None
+
+[COORDINATES]
+;;Node           X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+j001             76.778             30.762            
+j002             76.777             30.763            
+6                76.775             30.762            
+j004             76.779             30.761            
+j005             76.780             30.762            
+j006             76.775             30.761            
+j007             76.779             30.762            
+j008             76.779             30.762            
+j009             76.778             30.763            
+j010             76.779             30.763            
+j011             76.781             30.763            
+j012             76.780             30.764            
+j013             76.780             30.765            
+j014             76.778             30.766            
+j015             76.776             30.764            
+j016             76.775             30.763            
+j017             76.774             30.763            
+j018             76.776             30.765            
+j019             76.775             30.765            
+j020             76.774             30.764            
+j021             76.773             30.764            
+j022             76.776             30.767            
+j023             76.776             30.768            
+j024             76.775             30.767            
+j025             76.775             30.767            
+j026             76.774             30.766            
+1                76.779             30.766            
+2                76.778             30.765            
+3                76.778             30.764            
+4                76.777             30.763            
+5                76.777             30.762            
+j003             76.777             30.761            
+outfall1         76.775             30.760            
+
+[VERTICES]
+;;Link           X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+13               76.777             30.763            
+
+[Polygons]
+;;Subcatchment   X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+nivedita_hostel  76.778             30.762            
+nivedita_hostel  76.778             30.762            
+nivedita_hostel  76.778             30.762            
+nivedita_hostel  76.778             30.762            
+kairon_admin_block 76.777             30.763            
+kairon_admin_block 76.777             30.763            
+kairon_admin_block 76.777             30.763            
+kairon_admin_block 76.777             30.763            
+nehru_block_a    76.777             30.761            
+nehru_block_a    76.777             30.761            
+nehru_block_a    76.777             30.761            
+nehru_block_a    76.777             30.761            
+nehru_hospital   76.779             30.761            
+nehru_hospital   76.779             30.761            
+nehru_hospital   76.779             30.761            
+nehru_hospital   76.779             30.761            
+apartment_building 76.780             30.762            
+apartment_building 76.781             30.762            
+apartment_building 76.781             30.762            
+apartment_building 76.780             30.762            
+advanced_trauma_centre 76.775             30.761            
+advanced_trauma_centre 76.776             30.761            
+advanced_trauma_centre 76.776             30.761            
+advanced_trauma_centre 76.775             30.761            
+wh1              76.779             30.762            
+wh1              76.779             30.762            
+wh1              76.779             30.762            
+wh1              76.779             30.762            
+wh2              76.779             30.763            
+wh2              76.779             30.763            
+wh2              76.779             30.763            
+wh2              76.779             30.763            
+wh_3             76.778             30.763            
+wh_3             76.778             30.763            
+wh_3             76.778             30.763            
+wh_3             76.778             30.763            
+teachers_flat    76.779             30.763            
+teachers_flat    76.779             30.763            
+teachers_flat    76.779             30.763            
+teachers_flat    76.779             30.763            
+new_opd          76.781             30.763            
+new_opd          76.781             30.763            
+new_opd          76.781             30.763            
+new_opd          76.781             30.763            
+advanced_eye_centre 76.780             30.764            
+advanced_eye_centre 76.780             30.764            
+advanced_eye_centre 76.780             30.764            
+advanced_eye_centre 76.780             30.764            
+psychiatry_opd   76.780             30.765            
+psychiatry_opd   76.780             30.765            
+psychiatry_opd   76.780             30.765            
+psychiatry_opd   76.780             30.765            
+advanced_cardiac_centre 76.777             30.766            
+advanced_cardiac_centre 76.778             30.766            
+advanced_cardiac_centre 76.778             30.766            
+advanced_cardiac_centre 76.777             30.766            
+advanced_paediatric_centre 76.776             30.765            
+advanced_paediatric_centre 76.777             30.765            
+advanced_paediatric_centre 76.777             30.765            
+advanced_paediatric_centre 76.776             30.765            
+sub_post_office_sec_12 76.776             30.763            
+sub_post_office_sec_12 76.776             30.763            
+sub_post_office_sec_12 76.776             30.763            
+sub_post_office_sec_12 76.776             30.763            
+research_block_a 76.774             30.763            
+research_block_a 76.775             30.763            
+research_block_a 76.775             30.763            
+research_block_a 76.774             30.763            
+dept_of_hospital_engineering 76.776             30.765            
+dept_of_hospital_engineering 76.776             30.765            
+dept_of_hospital_engineering 76.776             30.765            
+dept_of_hospital_engineering 76.776             30.765            
+pgi_building_red_cross 76.775             30.765            
+pgi_building_red_cross 76.775             30.765            
+pgi_building_red_cross 76.775             30.765            
+pgi_building_red_cross 76.775             30.765            
+red_cross_2      76.774             30.764            
+red_cross_2      76.774             30.764            
+red_cross_2      76.774             30.764            
+red_cross_2      76.774             30.764            
+small_animal_house 76.773             30.764            
+small_animal_house 76.773             30.764            
+small_animal_house 76.773             30.764            
+small_animal_house 76.773             30.764            
+advanced_neuroscience_center 76.776             30.767            
+advanced_neuroscience_center 76.776             30.767            
+advanced_neuroscience_center 76.776             30.767            
+advanced_neuroscience_center 76.776             30.767            
+pgi_audi         76.776             30.768            
+pgi_audi         76.776             30.768            
+pgi_audi         76.776             30.768            
+pgi_audi         76.776             30.768            
+pgi_building_2   76.775             30.767            
+pgi_building_2   76.775             30.767            
+pgi_building_2   76.775             30.767            
+pgi_building_2   76.775             30.767            
+pgi_building_3   76.775             30.768            
+pgi_building_3   76.775             30.768            
+pgi_building_3   76.775             30.767            
+pgi_building_3   76.775             30.767            
+pgi_sbi          76.774             30.766            
+pgi_sbi          76.774             30.766            
+pgi_sbi          76.774             30.766            
+pgi_sbi          76.774             30.766            
+
+[SYMBOLS]
+;;Gage           X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+rg_monsoon_2024  76.773             30.765            
+

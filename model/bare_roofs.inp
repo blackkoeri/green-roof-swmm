@@ -1,0 +1,1006 @@
+[TITLE]
+;;Project Title/Notes
+PGI SWMM Model (v2 - expanded subcatchment fields)
+
+[OPTIONS]
+;;Option             Value
+FLOW_UNITS           CMS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+LINK_OFFSETS         DEPTH
+MIN_SLOPE            0.000001
+ALLOW_PONDING        NO
+SKIP_STEADY_STATE    NO
+
+START_DATE           06/01/2024
+START_TIME           00:00:00
+REPORT_START_DATE    06/01/2024
+REPORT_START_TIME    00:00:00
+END_DATE             10/01/2024
+END_TIME             00:00:00
+SWEEP_START          1/1
+SWEEP_END            12/31
+DRY_DAYS             0
+REPORT_STEP          00:15:00
+WET_STEP             00:05:00
+DRY_STEP             01:00:00
+ROUTING_STEP         0:00:20 
+RULE_STEP            00:00:00
+
+INERTIAL_DAMPING     PARTIAL
+NORMAL_FLOW_LIMITED  BOTH
+FORCE_MAIN_EQUATION  H-W
+VARIABLE_STEP        0.75
+LENGTHENING_STEP     0
+MIN_SURFAREA         0
+MAX_TRIALS           0
+HEAD_TOLERANCE       0
+SYS_FLOW_TOL         5
+LAT_FLOW_TOL         5
+MINIMUM_STEP         0.5
+THREADS              1
+
+[EVAPORATION]
+;;Data Source    Parameters
+;;-------------- ----------------
+MONTHLY          1.4    1.96   2.8    3.64   4.55   4.2    3.36   3.08   2.80   2.24   1.68   1.26  
+DRY_ONLY         NO
+
+[RAINGAGES]
+;;Name           Format    Interval SCF      Source    
+;;-------------- --------- ------ ------ ----------
+rg_monsoon_2024  INTENSITY 3:00     1.0      TIMESERIES ts_monsoon_2024 
+
+[SUBCATCHMENTS]
+;;Name           Rain Gage        Outlet           Area     %Imperv  Width    %Slope   CurbLen  SnowPack        
+;;-------------- ---------------- ---------------- -------- -------- -------- -------- -------- ----------------
+nivedita_hostel  rg_monsoon_2024  j001             0.6331   100.00   79.57    1.00     0.00                     
+kairon_admin_block rg_monsoon_2024  j002             0.1505   100.00   38.79    1.00     0.00                     
+nehru_block_a    rg_monsoon_2024  j003             2.4285   100.00   155.84   1.00     0.00                     
+nehru_hospital   rg_monsoon_2024  j004             0.4643   100.00   68.14    1.00     0.00                     
+apartment_building rg_monsoon_2024  j005             0.2793   100.00   52.85    1.00     0.00                     
+advanced_trauma_centre rg_monsoon_2024  j006             0.2237   100.00   47.30    1.00     0.00                     
+wh1              rg_monsoon_2024  j007             0.0187   100.00   13.67    1.00     0.00                     
+wh2              rg_monsoon_2024  j008             0.0818   100.00   28.60    1.00     0.00                     
+wh_3             rg_monsoon_2024  j009             0.2401   100.00   49.00    1.00     0.00                     
+teachers_flat    rg_monsoon_2024  j010             0.0610   100.00   24.70    1.00     0.00                     
+new_opd          rg_monsoon_2024  j011             0.6539   100.00   80.86    1.00     0.00                     
+advanced_eye_centre rg_monsoon_2024  j012             0.2494   100.00   49.94    1.00     0.00                     
+psychiatry_opd   rg_monsoon_2024  j013             0.1416   100.00   37.63    1.00     0.00                     
+advanced_cardiac_centre rg_monsoon_2024  j014             0.4034   100.00   63.51    1.00     0.00                     
+advanced_paediatric_centre rg_monsoon_2024  j015             0.4116   100.00   64.16    1.00     0.00                     
+sub_post_office_sec_12 rg_monsoon_2024  j016             0.2619   100.00   51.18    1.00     0.00                     
+research_block_a rg_monsoon_2024  j017             0.4423   100.00   66.51    1.00     0.00                     
+dept_of_hospital_engineering rg_monsoon_2024  j018             0.0827   100.00   28.76    1.00     0.00                     
+pgi_building_red_cross rg_monsoon_2024  j019             0.4931   100.00   70.22    1.00     0.00                     
+red_cross_2      rg_monsoon_2024  j020             0.0694   100.00   26.34    1.00     0.00                     
+small_animal_house rg_monsoon_2024  j021             0.0726   100.00   26.94    1.00     0.00                     
+advanced_neuroscience_center rg_monsoon_2024  j022             0.5298   100.00   72.79    1.00     0.00                     
+pgi_audi         rg_monsoon_2024  j023             0.2987   100.00   54.65    1.00     0.00                     
+pgi_building_2   rg_monsoon_2024  j024             0.1390   100.00   37.28    1.00     0.00                     
+pgi_building_3   rg_monsoon_2024  j025             0.0989   100.00   31.45    1.00     0.00                     
+pgi_sbi          rg_monsoon_2024  j026             0.0592   100.00   24.33    1.00     0.00                     
+
+[SUBAREAS]
+;;Subcatchment   N-Imperv   N-Perv     S-Imperv   S-Perv     PctZero    RouteTo    PctRouted 
+;;-------------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+nivedita_hostel  0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+kairon_admin_block 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+nehru_block_a    0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+nehru_hospital   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+apartment_building 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_trauma_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+wh1              0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+wh2              0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+wh_3             0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+teachers_flat    0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+new_opd          0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_eye_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+psychiatry_opd   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_cardiac_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_paediatric_centre 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+sub_post_office_sec_12 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+research_block_a 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+dept_of_hospital_engineering 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_building_red_cross 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+red_cross_2      0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+small_animal_house 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+advanced_neuroscience_center 0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_audi         0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_building_2   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_building_3   0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+pgi_sbi          0.0150     0.2000     3.0000     5.0000     0.00       OUTLET    
+
+[INFILTRATION]
+;;Subcatchment   Param1     Param2     Param3     Param4     Param5    
+;;-------------- ---------- ---------- ---------- ---------- ----------
+nivedita_hostel  75.00      5.00       4.00       7.00       75        
+kairon_admin_block 75.00      5.00       4.00       7.00       75        
+nehru_block_a    75.00      5.00       4.00       7.00       75        
+nehru_hospital   75.00      5.00       4.00       7.00       75        
+apartment_building 75.00      5.00       4.00       7.00       75        
+advanced_trauma_centre 75.00      5.00       4.00       7.00       75        
+wh1              75.00      5.00       4.00       7.00       75        
+wh2              75.00      5.00       4.00       7.00       75        
+wh_3             75.00      5.00       4.00       7.00       75        
+teachers_flat    75.00      5.00       4.00       7.00       75        
+new_opd          75.00      5.00       4.00       7.00       75        
+advanced_eye_centre 75.00      5.00       4.00       7.00       75        
+psychiatry_opd   75.00      5.00       4.00       7.00       75        
+advanced_cardiac_centre 75.00      5.00       4.00       7.00       75        
+advanced_paediatric_centre 75.00      5.00       4.00       7.00       75        
+sub_post_office_sec_12 75.00      5.00       4.00       7.00       75        
+research_block_a 75.00      5.00       4.00       7.00       75        
+dept_of_hospital_engineering 75.00      5.00       4.00       7.00       75        
+pgi_building_red_cross 75.00      5.00       4.00       7.00       75        
+red_cross_2      75.00      5.00       4.00       7.00       75        
+small_animal_house 75.00      5.00       4.00       7.00       75        
+advanced_neuroscience_center 75.00      5.00       4.00       7.00       75        
+pgi_audi         75.00      5.00       4.00       7.00       75        
+pgi_building_2   75.00      5.00       4.00       7.00       75        
+pgi_building_3   75.00      5.00       4.00       7.00       75        
+pgi_sbi          75.00      5.00       4.00       7.00       75        
+
+[JUNCTIONS]
+;;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded   
+;;-------------- ---------- ---------- ---------- ---------- ----------
+j001             0.25       5.00       0.00       0.00       0.00      
+j002             0.25       5.00       0.00       0.00       0.00      
+6                -1.25      5.00       0.00       0.00       0.00      
+j004             0.25       5.00       0.00       0.00       0.00      
+j005             0.25       5.00       0.00       0.00       0.00      
+j006             0.25       5.00       0.00       0.00       0.00      
+j007             0.25       5.00       0.00       0.00       0.00      
+j008             0.25       5.00       0.00       0.00       0.00      
+j009             0.25       5.00       0.00       0.00       0.00      
+j010             0.25       5.00       0.00       0.00       0.00      
+j011             0.25       5.00       0.00       0.00       0.00      
+j012             0.25       5.00       0.00       0.00       0.00      
+j013             0.25       5.00       0.00       0.00       0.00      
+j014             0.25       5.00       0.00       0.00       0.00      
+j015             0.25       5.00       0.00       0.00       0.00      
+j016             0.25       5.00       0.00       0.00       0.00      
+j017             0.25       5.00       0.00       0.00       0.00      
+j018             0.25       5.00       0.00       0.00       0.00      
+j019             0.25       5.00       0.00       0.00       0.00      
+j020             0.25       5.00       0.00       0.00       0.00      
+j021             0.25       5.00       0.00       0.00       0.00      
+j022             0.25       5.00       0.00       0.00       0.00      
+j023             0.25       5.00       0.00       0.00       0.00      
+j024             0.25       5.00       0.00       0.00       0.00      
+j025             0.25       5.00       0.00       0.00       0.00      
+j026             0.25       5.00       0.00       0.00       0.00      
+1                0.00       5.00       0          0          0         
+2                -0.25      5.00       0          0          0         
+3                -0.50      5.00       0          0          0         
+4                -0.75      5.00       0          0          0         
+5                -1.00      5.00       0          0          0         
+j003             0.25       5.00       0          0          0         
+
+[OUTFALLS]
+;;Name           Elevation  Type       Stage Data       Gated    Route To        
+;;-------------- ---------- ---------- ---------------- -------- ----------------
+outfall1         -1.5000    FREE                        NO                       
+
+[CONDUITS]
+;;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow   
+;;-------------- ---------------- ---------------- ---------- ---------- ---------- ---------- ---------- ----------
+1                j023             1                400        0.01       0          0          0          0         
+2                j013             1                400        0.01       0          0          0          0         
+3                j014             2                400        0.01       0          0          0          0         
+4                j012             2                400        0.01       0          0          0          0         
+5                j022             1                400        0.01       0          0          0          0         
+6                j018             2                400        0.01       0          0          0          0         
+7                j026             2                400        0.01       0          0          0          0         
+8                j019             3                400        0.01       0          0          0          0         
+9                j010             3                400        0.01       0          0          0          0         
+10               j011             2                400        0.01       0          0          0          0         
+11               j015             4                400        0.01       0          0          0          0         
+12               4                j009             400        0.01       0          0          0          0         
+13               j001             4                400        0.01       0          0          0          0         
+15               6                j003             400        0.01       0          0          0          0         
+16               j002             5                400        0.01       0          0          0          0         
+17               j004             5                400        0.01       0          0          0          0         
+18               j020             4                400        0.01       0          0          0          0         
+19               j016             5                400        0.01       0          0          0          0         
+20               j017             6                400        0.01       0          0          0          0         
+21               j021             6                400        0.01       0          0          0          0         
+22               j007             4                400        0.01       0          0          0          0         
+23               j005             3                400        0.01       0          0          0          0         
+24               1                2                400        0.01       0          0          0          0         
+25               2                3                400        0.01       0          0          0          0         
+26               4                5                400        0.01       0          0          0          0         
+27               5                6                400        0.01       0          0          0          0         
+28               6                outfall1         400        0.01       0          0          0          0         
+29               3                4                400        0.01       0          0          0          0         
+30               j006             6                400        0.01       0          0          0          0         
+31               j024             2                400        0.01       0          0          0          0         
+32               j025             2                400        0.01       0          0          0          0         
+33               j008             4                400        0.01       0          0          0          0
+
+[XSECTIONS]
+;;Link           Shape        Geom1            Geom2      Geom3      Geom4      Barrels    Culvert   
+;;-------------- ------------ ---------------- ---------- ---------- ---------- ---------- ----------
+1                CIRCULAR     1                0          0          0          1                    
+2                CIRCULAR     1                0          0          0          1                    
+3                CIRCULAR     1                0          0          0          1                    
+4                CIRCULAR     1                0          0          0          1                    
+5                CIRCULAR     1                0          0          0          1                    
+6                CIRCULAR     1                0          0          0          1                    
+7                CIRCULAR     1                0          0          0          1                    
+8                CIRCULAR     1                0          0          0          1                    
+9                CIRCULAR     1                0          0          0          1                    
+10               CIRCULAR     1                0          0          0          1                    
+11               CIRCULAR     1                0          0          0          1                    
+12               CIRCULAR     1                0          0          0          1                    
+13               CIRCULAR     1                0          0          0          1                    
+15               CIRCULAR     1                0          0          0          1                    
+16               CIRCULAR     1                0          0          0          1                    
+17               CIRCULAR     1                0          0          0          1                    
+18               CIRCULAR     1                0          0          0          1                    
+19               CIRCULAR     1                0          0          0          1                    
+20               CIRCULAR     1                0          0          0          1                    
+21               CIRCULAR     1                0          0          0          1                    
+22               CIRCULAR     1                0          0          0          1                    
+23               CIRCULAR     1                0          0          0          1                    
+24               CIRCULAR     1                0          0          0          1                    
+25               CIRCULAR     1                0          0          0          1                    
+26               CIRCULAR     1                0          0          0          1                    
+27               CIRCULAR     1                0          0          0          1                    
+28               CIRCULAR     1                0          0          0          1                    
+29               CIRCULAR     1                0          0          0          1                    
+30               CIRCULAR     1                0          0          0          1                    
+31               CIRCULAR     1                0          0          0          1                    
+32               CIRCULAR     1                0          0          0          1                    
+33               CIRCULAR     1                0          0          0          1
+
+[TIMESERIES]
+;;Name           Date       Time       Value
+;;-------------- ---------- ---------- ----------
+;;RAIN_GOES_HERE (run.py fills this in)
+
+[REPORT]
+;;Reporting Options
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL
+
+[TAGS]
+
+[MAP]
+DIMENSIONS 76.772 30.759 76.782 30.769
+Units      None
+
+[COORDINATES]
+;;Node           X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+j001             76.778             30.762            
+j002             76.777             30.763            
+6                76.775             30.762            
+j004             76.779             30.761            
+j005             76.780             30.762            
+j006             76.775             30.761            
+j007             76.779             30.762            
+j008             76.779             30.762            
+j009             76.778             30.763            
+j010             76.779             30.763            
+j011             76.781             30.763            
+j012             76.780             30.764            
+j013             76.780             30.765            
+j014             76.778             30.766            
+j015             76.776             30.764            
+j016             76.775             30.763            
+j017             76.774             30.763            
+j018             76.776             30.765            
+j019             76.775             30.765            
+j020             76.774             30.764            
+j021             76.773             30.764            
+j022             76.776             30.767            
+j023             76.776             30.768            
+j024             76.775             30.767            
+j025             76.775             30.767            
+j026             76.774             30.766            
+1                76.779             30.766            
+2                76.778             30.765            
+3                76.778             30.764            
+4                76.777             30.763            
+5                76.777             30.762            
+j003             76.777             30.761            
+outfall1         76.775             30.760            
+
+[VERTICES]
+;;Link           X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+13               76.777             30.763            
+
+[Polygons]
+;;Subcatchment   X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+nivedita_hostel              76.777284          30.762735
+nivedita_hostel              76.777598          30.762918
+nivedita_hostel              76.777815          30.762639
+nivedita_hostel              76.777452          30.762434
+nivedita_hostel              76.777509          30.762360
+nivedita_hostel              76.777964          30.762636
+nivedita_hostel              76.777649          30.763062
+nivedita_hostel              76.777171          30.762791
+nivedita_hostel              76.777292          30.762607
+nivedita_hostel              76.777112          30.762498
+nivedita_hostel              76.776976          30.762672
+nivedita_hostel              76.776893          30.762623
+nivedita_hostel              76.776909          30.762600
+nivedita_hostel              76.776931          30.762574
+nivedita_hostel              76.776943          30.762556
+nivedita_hostel              76.776957          30.762537
+nivedita_hostel              76.777004          30.762469
+nivedita_hostel              76.777020          30.762446
+nivedita_hostel              76.777028          30.762434
+nivedita_hostel              76.777033          30.762426
+nivedita_hostel              76.777039          30.762418
+nivedita_hostel              76.777044          30.762411
+nivedita_hostel              76.777047          30.762406
+nivedita_hostel              76.777016          30.762388
+nivedita_hostel              76.777811          30.761320
+nivedita_hostel              76.777850          30.761334
+nivedita_hostel              76.777997          30.761143
+nivedita_hostel              76.778110          30.761187
+nivedita_hostel              76.777969          30.761382
+nivedita_hostel              76.777974          30.761384
+nivedita_hostel              76.777995          30.761397
+nivedita_hostel              76.778017          30.761410
+nivedita_hostel              76.778037          30.761420
+nivedita_hostel              76.778065          30.761433
+nivedita_hostel              76.778075          30.761437
+nivedita_hostel              76.778090          30.761444
+nivedita_hostel              76.778106          30.761451
+nivedita_hostel              76.778121          30.761459
+nivedita_hostel              76.778129          30.761466
+nivedita_hostel              76.778141          30.761474
+nivedita_hostel              76.778290          30.761279
+nivedita_hostel              76.778761          30.761551
+nivedita_hostel              76.778440          30.762006
+nivedita_hostel              76.777963          30.761710
+nivedita_hostel              76.778031          30.761631
+nivedita_hostel              76.778389          30.761841
+nivedita_hostel              76.778612          30.761568
+nivedita_hostel              76.778308          30.761387
+nivedita_hostel              76.778123          30.761613
+nivedita_hostel              76.777869          30.761491
+nivedita_hostel              76.777919          30.761417
+nivedita_hostel              76.777889          30.761397
+nivedita_hostel              76.777135          30.762396
+nivedita_hostel              76.777359          30.762512
+nivedita_hostel              76.777441          30.762429
+nivedita_hostel              76.777512          30.762468
+nivedita_hostel              76.777284          30.762735
+kairon_admin_block           76.775962          30.762487
+kairon_admin_block           76.776198          30.762180
+kairon_admin_block           76.776563          30.762379
+kairon_admin_block           76.776524          30.762419
+kairon_admin_block           76.776636          30.762485
+kairon_admin_block           76.776556          30.762594
+kairon_admin_block           76.776549          30.762603
+kairon_admin_block           76.776429          30.762551
+kairon_admin_block           76.776329          30.762682
+kairon_admin_block           76.776086          30.762550
+kairon_admin_block           76.776125          30.762498
+kairon_admin_block           76.776250          30.762562
+kairon_admin_block           76.776401          30.762374
+kairon_admin_block           76.776272          30.762305
+kairon_admin_block           76.776086          30.762549
+kairon_admin_block           76.775962          30.762487
+nehru_block_a                76.775789          30.760071
+nehru_block_a                76.775973          30.759775
+nehru_block_a                76.776209          30.759885
+nehru_block_a                76.776132          30.760027
+nehru_block_a                76.776683          30.760332
+nehru_block_a                76.776838          30.760138
+nehru_block_a                76.776591          30.759980
+nehru_block_a                76.776753          30.759794
+nehru_block_a                76.777004          30.759922
+nehru_block_a                76.777218          30.760016
+nehru_block_a                76.777263          30.759973
+nehru_block_a                76.777819          30.760237
+nehru_block_a                76.777571          30.760586
+nehru_block_a                76.776982          30.760307
+nehru_block_a                76.776882          30.760436
+nehru_block_a                76.777433          30.760737
+nehru_block_a                76.777309          30.760910
+nehru_block_a                76.776739          30.760618
+nehru_block_a                76.776653          30.760714
+nehru_block_a                76.777253          30.761015
+nehru_block_a                76.777114          30.761160
+nehru_block_a                76.776564          30.760886
+nehru_block_a                76.776452          30.761070
+nehru_block_a                76.776985          30.761358
+nehru_block_a                76.776430          30.762086
+nehru_block_a                76.775180          30.761369
+nehru_block_a                76.775294          30.761247
+nehru_block_a                76.775523          30.761361
+nehru_block_a                76.775618          30.761249
+nehru_block_a                76.775403          30.761084
+nehru_block_a                76.775502          30.760933
+nehru_block_a                76.775439          30.760899
+nehru_block_a                76.775482          30.760852
+nehru_block_a                76.775547          30.760883
+nehru_block_a                76.775647          30.760751
+nehru_block_a                76.775782          30.760880
+nehru_block_a                76.775839          30.760836
+nehru_block_a                76.776050          30.760941
+nehru_block_a                76.776146          30.760979
+nehru_block_a                76.776325          30.760768
+nehru_block_a                76.776368          30.760789
+nehru_block_a                76.776587          30.760484
+nehru_block_a                76.775789          30.760071
+nehru_hospital               76.779447          30.761388
+nehru_hospital               76.779310          30.761631
+nehru_hospital               76.779125          30.761538
+nehru_hospital               76.779250          30.761372
+nehru_hospital               76.779180          30.761342
+nehru_hospital               76.779063          30.761490
+nehru_hospital               76.778898          30.761409
+nehru_hospital               76.779041          30.761192
+nehru_hospital               76.778985          30.761165
+nehru_hospital               76.778848          30.761371
+nehru_hospital               76.778767          30.761343
+nehru_hospital               76.778941          30.761117
+nehru_hospital               76.778885          30.761090
+nehru_hospital               76.778725          30.761310
+nehru_hospital               76.778552          30.761223
+nehru_hospital               76.778728          30.760996
+nehru_hospital               76.778673          30.760972
+nehru_hospital               76.778654          30.760963
+nehru_hospital               76.778478          30.761183
+nehru_hospital               76.778314          30.761084
+nehru_hospital               76.778493          30.760859
+nehru_hospital               76.778421          30.760814
+nehru_hospital               76.778252          30.761047
+nehru_hospital               76.778050          30.760952
+nehru_hospital               76.778156          30.760815
+nehru_hospital               76.778110          30.760793
+nehru_hospital               76.778006          30.760927
+nehru_hospital               76.777829          30.760802
+nehru_hospital               76.778047          30.760527
+nehru_hospital               76.779447          30.761388
+apartment_building           76.779905          30.762039
+apartment_building           76.780075          30.761782
+apartment_building           76.780464          30.762000
+apartment_building           76.780439          30.762036
+apartment_building           76.780501          30.762060
+apartment_building           76.780469          30.762326
+apartment_building           76.780309          30.762527
+apartment_building           76.780024          30.762385
+apartment_building           76.780094          30.762253
+apartment_building           76.779988          30.762184
+apartment_building           76.780024          30.762110
+apartment_building           76.779905          30.762039
+advanced_trauma_centre       76.775043          30.760801
+advanced_trauma_centre       76.775101          30.760838
+advanced_trauma_centre       76.775242          30.760651
+advanced_trauma_centre       76.775343          30.760705
+advanced_trauma_centre       76.775398          30.760627
+advanced_trauma_centre       76.775441          30.760651
+advanced_trauma_centre       76.775477          30.760625
+advanced_trauma_centre       76.775560          30.760678
+advanced_trauma_centre       76.775605          30.760615
+advanced_trauma_centre       76.775435          30.760515
+advanced_trauma_centre       76.775426          30.760534
+advanced_trauma_centre       76.775395          30.760518
+advanced_trauma_centre       76.775438          30.760469
+advanced_trauma_centre       76.775653          30.760584
+advanced_trauma_centre       76.775555          30.760728
+advanced_trauma_centre       76.775518          30.760710
+advanced_trauma_centre       76.775494          30.760756
+advanced_trauma_centre       76.775418          30.760711
+advanced_trauma_centre       76.775315          30.760846
+advanced_trauma_centre       76.775486          30.760932
+advanced_trauma_centre       76.775362          30.761100
+advanced_trauma_centre       76.775314          30.761071
+advanced_trauma_centre       76.775335          30.761030
+advanced_trauma_centre       76.775312          30.761009
+advanced_trauma_centre       76.775273          30.761063
+advanced_trauma_centre       76.775140          30.761225
+advanced_trauma_centre       76.774832          30.761059
+advanced_trauma_centre       76.775043          30.760801
+wh1                          76.779280          30.762244
+wh1                          76.779211          30.762325
+wh1                          76.779068          30.762246
+wh1                          76.779131          30.762159
+wh1                          76.779280          30.762244
+wh2                          76.779073          30.762608
+wh2                          76.778693          30.762386
+wh2                          76.778728          30.762351
+wh2                          76.778688          30.762332
+wh2                          76.778845          30.762114
+wh2                          76.778779          30.762083
+wh2                          76.778856          30.762007
+wh2                          76.778973          30.762066
+wh2                          76.778793          30.762325
+wh2                          76.779128          30.762525
+wh2                          76.779073          30.762608
+wh_3                         76.778494          30.762302
+wh_3                         76.778599          30.762357
+wh_3                         76.778332          30.762740
+wh_3                         76.778795          30.763018
+wh_3                         76.778722          30.763107
+wh_3                         76.778265          30.762837
+wh_3                         76.778227          30.762885
+wh_3                         76.778247          30.762894
+wh_3                         76.778205          30.762956
+wh_3                         76.778227          30.762968
+wh_3                         76.778196          30.763012
+wh_3                         76.778678          30.763294
+wh_3                         76.778616          30.763371
+wh_3                         76.778504          30.763310
+wh_3                         76.778517          30.763285
+wh_3                         76.778525          30.763283
+wh_3                         76.778377          30.763213
+wh_3                         76.778410          30.763164
+wh_3                         76.778125          30.763007
+wh_3                         76.777966          30.763229
+wh_3                         76.777790          30.763127
+wh_3                         76.777859          30.763057
+wh_3                         76.777864          30.763060
+wh_3                         76.777912          30.763087
+wh_3                         76.777930          30.763062
+wh_3                         76.777956          30.763073
+wh_3                         76.777983          30.763034
+wh_3                         76.778068          30.762920
+wh_3                         76.778115          30.762945
+wh_3                         76.778149          30.762899
+wh_3                         76.778111          30.762880
+wh_3                         76.778126          30.762862
+wh_3                         76.778092          30.762842
+wh_3                         76.778126          30.762806
+wh_3                         76.778140          30.762813
+wh_3                         76.778494          30.762302
+teachers_flat                76.778994          30.763230
+teachers_flat                76.779017          30.763239
+teachers_flat                76.779034          30.763221
+teachers_flat                76.779016          30.763209
+teachers_flat                76.779055          30.763163
+teachers_flat                76.779133          30.763205
+teachers_flat                76.779149          30.763179
+teachers_flat                76.779111          30.763154
+teachers_flat                76.779147          30.763089
+teachers_flat                76.779181          30.763110
+teachers_flat                76.779191          30.763093
+teachers_flat                76.779170          30.763079
+teachers_flat                76.779208          30.763021
+teachers_flat                76.779262          30.763052
+teachers_flat                76.779313          30.762987
+teachers_flat                76.779394          30.763040
+teachers_flat                76.779359          30.763104
+teachers_flat                76.779314          30.763086
+teachers_flat                76.779198          30.763240
+teachers_flat                76.779162          30.763223
+teachers_flat                76.779069          30.763349
+teachers_flat                76.779085          30.763365
+teachers_flat                76.779048          30.763405
+teachers_flat                76.779029          30.763427
+teachers_flat                76.778958          30.763390
+teachers_flat                76.779006          30.763312
+teachers_flat                76.778957          30.763287
+teachers_flat                76.778994          30.763230
+new_opd                      76.780872          30.762610
+new_opd                      76.780893          30.762701
+new_opd                      76.780981          30.762689
+new_opd                      76.780960          30.762594
+new_opd                      76.780927          30.762430
+new_opd                      76.781035          30.762415
+new_opd                      76.781047          30.762462
+new_opd                      76.781116          30.762451
+new_opd                      76.781201          30.762704
+new_opd                      76.781255          30.762693
+new_opd                      76.781331          30.762625
+new_opd                      76.781374          30.762651
+new_opd                      76.781350          30.762673
+new_opd                      76.781663          30.762848
+new_opd                      76.781624          30.762884
+new_opd                      76.781678          30.762915
+new_opd                      76.781498          30.763139
+new_opd                      76.781448          30.763113
+new_opd                      76.781415          30.763157
+new_opd                      76.781326          30.763107
+new_opd                      76.781307          30.763128
+new_opd                      76.781096          30.763023
+new_opd                      76.781130          30.762958
+new_opd                      76.781070          30.762909
+new_opd                      76.781059          30.762887
+new_opd                      76.781038          30.762891
+new_opd                      76.781074          30.763094
+new_opd                      76.781007          30.763101
+new_opd                      76.780980          30.763014
+new_opd                      76.780947          30.763024
+new_opd                      76.780958          30.763033
+new_opd                      76.780816          30.763218
+new_opd                      76.780792          30.763207
+new_opd                      76.780729          30.763275
+new_opd                      76.780682          30.763253
+new_opd                      76.780649          30.763296
+new_opd                      76.780377          30.763144
+new_opd                      76.780404          30.763108
+new_opd                      76.780354          30.763075
+new_opd                      76.780416          30.762996
+new_opd                      76.780391          30.762981
+new_opd                      76.780523          30.762802
+new_opd                      76.780666          30.762867
+new_opd                      76.780657          30.762803
+new_opd                      76.780676          30.762797
+new_opd                      76.780649          30.762583
+new_opd                      76.780683          30.762572
+new_opd                      76.780675          30.762524
+new_opd                      76.780729          30.762515
+new_opd                      76.780722          30.762468
+new_opd                      76.780786          30.762449
+new_opd                      76.780759          30.762369
+new_opd                      76.780771          30.762358
+new_opd                      76.780768          30.762346
+new_opd                      76.780883          30.762328
+new_opd                      76.780889          30.762338
+new_opd                      76.780904          30.762334
+new_opd                      76.780926          30.762426
+new_opd                      76.780959          30.762595
+new_opd                      76.780872          30.762610
+advanced_eye_centre          76.779673          30.763995
+advanced_eye_centre          76.779820          30.763802
+advanced_eye_centre          76.779887          30.763826
+advanced_eye_centre          76.779939          30.763772
+advanced_eye_centre          76.779989          30.763786
+advanced_eye_centre          76.780039          30.763730
+advanced_eye_centre          76.780088          30.763754
+advanced_eye_centre          76.780116          30.763728
+advanced_eye_centre          76.780136          30.763738
+advanced_eye_centre          76.780130          30.763749
+advanced_eye_centre          76.780158          30.763761
+advanced_eye_centre          76.780194          30.763745
+advanced_eye_centre          76.780232          30.763740
+advanced_eye_centre          76.780262          30.763754
+advanced_eye_centre          76.780281          30.763775
+advanced_eye_centre          76.780283          30.763804
+advanced_eye_centre          76.780283          30.763829
+advanced_eye_centre          76.780267          30.763843
+advanced_eye_centre          76.780286          30.763853
+advanced_eye_centre          76.780295          30.763840
+advanced_eye_centre          76.780343          30.763866
+advanced_eye_centre          76.780310          30.763901
+advanced_eye_centre          76.780252          30.763867
+advanced_eye_centre          76.780237          30.763891
+advanced_eye_centre          76.780292          30.763924
+advanced_eye_centre          76.780298          30.763919
+advanced_eye_centre          76.780407          30.763977
+advanced_eye_centre          76.780355          30.764048
+advanced_eye_centre          76.780303          30.764014
+advanced_eye_centre          76.780266          30.764053
+advanced_eye_centre          76.780399          30.764134
+advanced_eye_centre          76.780239          30.764345
+advanced_eye_centre          76.780133          30.764282
+advanced_eye_centre          76.780159          30.764255
+advanced_eye_centre          76.780107          30.764223
+advanced_eye_centre          76.780136          30.764186
+advanced_eye_centre          76.779956          30.764079
+advanced_eye_centre          76.779967          30.764065
+advanced_eye_centre          76.779951          30.764063
+advanced_eye_centre          76.779885          30.764137
+advanced_eye_centre          76.779805          30.764095
+advanced_eye_centre          76.779811          30.764083
+advanced_eye_centre          76.779792          30.764071
+advanced_eye_centre          76.779805          30.764054
+advanced_eye_centre          76.779673          30.763995
+psychiatry_opd               76.779617          30.764652
+psychiatry_opd               76.779811          30.764427
+psychiatry_opd               76.779947          30.764527
+psychiatry_opd               76.779996          30.764494
+psychiatry_opd               76.780015          30.764500
+psychiatry_opd               76.780080          30.764567
+psychiatry_opd               76.780221          30.764695
+psychiatry_opd               76.780094          30.764857
+psychiatry_opd               76.780027          30.764817
+psychiatry_opd               76.780055          30.764755
+psychiatry_opd               76.780085          30.764731
+psychiatry_opd               76.780052          30.764692
+psychiatry_opd               76.780005          30.764747
+psychiatry_opd               76.780016          30.764759
+psychiatry_opd               76.780032          30.764743
+psychiatry_opd               76.780054          30.764756
+psychiatry_opd               76.780011          30.764851
+psychiatry_opd               76.779617          30.764652
+advanced_cardiac_centre      76.777156          30.765105
+advanced_cardiac_centre      76.777235          30.765437
+advanced_cardiac_centre      76.777311          30.765415
+advanced_cardiac_centre      76.777328          30.765481
+advanced_cardiac_centre      76.777705          30.765394
+advanced_cardiac_centre      76.777664          30.765250
+advanced_cardiac_centre      76.777507          30.765131
+advanced_cardiac_centre      76.777262          30.765083
+advanced_cardiac_centre      76.777162          30.765106
+advanced_cardiac_centre      76.777110          30.764953
+advanced_cardiac_centre      76.777360          30.764907
+advanced_cardiac_centre      76.777576          30.764954
+advanced_cardiac_centre      76.777777          30.765137
+advanced_cardiac_centre      76.777865          30.765357
+advanced_cardiac_centre      76.777920          30.765350
+advanced_cardiac_centre      76.777943          30.765398
+advanced_cardiac_centre      76.777842          30.765413
+advanced_cardiac_centre      76.777857          30.765487
+advanced_cardiac_centre      76.777842          30.765492
+advanced_cardiac_centre      76.777848          30.765511
+advanced_cardiac_centre      76.777449          30.765617
+advanced_cardiac_centre      76.777490          30.765754
+advanced_cardiac_centre      76.777347          30.765794
+advanced_cardiac_centre      76.777404          30.766075
+advanced_cardiac_centre      76.777262          30.766102
+advanced_cardiac_centre      76.777175          30.765814
+advanced_cardiac_centre      76.777104          30.765787
+advanced_cardiac_centre      76.777094          30.765751
+advanced_cardiac_centre      76.777053          30.765748
+advanced_cardiac_centre      76.777021          30.765744
+advanced_cardiac_centre      76.776896          30.765839
+advanced_cardiac_centre      76.776784          30.765864
+advanced_cardiac_centre      76.776429          30.765909
+advanced_cardiac_centre      76.776485          30.766076
+advanced_cardiac_centre      76.776527          30.766067
+advanced_cardiac_centre      76.776527          30.766069
+advanced_cardiac_centre      76.776539          30.766086
+advanced_cardiac_centre      76.776628          30.766064
+advanced_cardiac_centre      76.776643          30.766098
+advanced_cardiac_centre      76.776782          30.766070
+advanced_cardiac_centre      76.776816          30.766060
+advanced_cardiac_centre      76.776900          30.766313
+advanced_cardiac_centre      76.776970          30.766290
+advanced_cardiac_centre      76.776992          30.766341
+advanced_cardiac_centre      76.777174          30.766303
+advanced_cardiac_centre      76.777128          30.766125
+advanced_cardiac_centre      76.777079          30.766131
+advanced_cardiac_centre      76.777039          30.766019
+advanced_cardiac_centre      76.776977          30.766032
+advanced_cardiac_centre      76.776956          30.765935
+advanced_cardiac_centre      76.776933          30.765941
+advanced_cardiac_centre      76.776900          30.765838
+advanced_cardiac_centre      76.776944          30.765803
+advanced_cardiac_centre      76.777023          30.765743
+advanced_cardiac_centre      76.777008          30.765695
+advanced_cardiac_centre      76.776976          30.765702
+advanced_cardiac_centre      76.776979          30.765719
+advanced_cardiac_centre      76.776667          30.765788
+advanced_cardiac_centre      76.776664          30.765759
+advanced_cardiac_centre      76.776618          30.765763
+advanced_cardiac_centre      76.776592          30.765629
+advanced_cardiac_centre      76.777008          30.765524
+advanced_cardiac_centre      76.777013          30.765471
+advanced_cardiac_centre      76.777067          30.765464
+advanced_cardiac_centre      76.776980          30.765048
+advanced_cardiac_centre      76.777012          30.765047
+advanced_cardiac_centre      76.777004          30.765011
+advanced_cardiac_centre      76.777075          30.764999
+advanced_cardiac_centre      76.777058          30.764968
+advanced_cardiac_centre      76.777108          30.764958
+advanced_cardiac_centre      76.777156          30.765105
+advanced_paediatric_centre   76.776532          30.764203
+advanced_paediatric_centre   76.776570          30.764245
+advanced_paediatric_centre   76.776610          30.764268
+advanced_paediatric_centre   76.776688          30.764268
+advanced_paediatric_centre   76.776703          30.764379
+advanced_paediatric_centre   76.776613          30.764397
+advanced_paediatric_centre   76.776626          30.764438
+advanced_paediatric_centre   76.776607          30.764473
+advanced_paediatric_centre   76.776569          30.764463
+advanced_paediatric_centre   76.776591          30.764549
+advanced_paediatric_centre   76.776653          30.764548
+advanced_paediatric_centre   76.776711          30.764837
+advanced_paediatric_centre   76.776448          30.764887
+advanced_paediatric_centre   76.776359          30.764600
+advanced_paediatric_centre   76.776464          30.764567
+advanced_paediatric_centre   76.776431          30.764481
+advanced_paediatric_centre   76.776424          30.764481
+advanced_paediatric_centre   76.776404          30.764436
+advanced_paediatric_centre   76.776234          30.764471
+advanced_paediatric_centre   76.776240          30.764545
+advanced_paediatric_centre   76.775892          30.764610
+advanced_paediatric_centre   76.775851          30.764364
+advanced_paediatric_centre   76.776199          30.764292
+advanced_paediatric_centre   76.776212          30.764372
+advanced_paediatric_centre   76.776301          30.764355
+advanced_paediatric_centre   76.776293          30.764313
+advanced_paediatric_centre   76.776367          30.764260
+advanced_paediatric_centre   76.776349          30.764184
+advanced_paediatric_centre   76.776247          30.764210
+advanced_paediatric_centre   76.776167          30.763878
+advanced_paediatric_centre   76.776488          30.763820
+advanced_paediatric_centre   76.776532          30.764203
+sub_post_office_sec_12       76.775801          30.763321
+sub_post_office_sec_12       76.775827          30.763509
+sub_post_office_sec_12       76.774547          30.763675
+sub_post_office_sec_12       76.774538          30.763478
+sub_post_office_sec_12       76.775801          30.763321
+research_block_a             76.774304          30.762792
+research_block_a             76.774300          30.762691
+research_block_a             76.774177          30.762392
+research_block_a             76.774605          30.762344
+research_block_a             76.774574          30.762622
+research_block_a             76.774730          30.762597
+research_block_a             76.774737          30.762774
+research_block_a             76.774749          30.762959
+research_block_a             76.773504          30.763081
+research_block_a             76.773483          30.762888
+research_block_a             76.774304          30.762792
+dept_of_hospital_engineering 76.775512          30.765166
+dept_of_hospital_engineering 76.775465          30.765000
+dept_of_hospital_engineering 76.775587          30.764982
+dept_of_hospital_engineering 76.775629          30.765149
+dept_of_hospital_engineering 76.775711          30.765138
+dept_of_hospital_engineering 76.775735          30.765225
+dept_of_hospital_engineering 76.775734          30.765231
+dept_of_hospital_engineering 76.775657          30.765241
+dept_of_hospital_engineering 76.775694          30.765412
+dept_of_hospital_engineering 76.775580          30.765442
+dept_of_hospital_engineering 76.775541          30.765206
+dept_of_hospital_engineering 76.775485          30.765213
+dept_of_hospital_engineering 76.775502          30.765276
+dept_of_hospital_engineering 76.775337          30.765313
+dept_of_hospital_engineering 76.775321          30.765211
+dept_of_hospital_engineering 76.775512          30.765166
+pgi_building_red_cross       76.774010          30.764684
+pgi_building_red_cross       76.774140          30.764520
+pgi_building_red_cross       76.774287          30.764609
+pgi_building_red_cross       76.774389          30.764478
+pgi_building_red_cross       76.774226          30.764382
+pgi_building_red_cross       76.774357          30.764247
+pgi_building_red_cross       76.774663          30.764415
+pgi_building_red_cross       76.774667          30.764407
+pgi_building_red_cross       76.774905          30.764529
+pgi_building_red_cross       76.774894          30.764542
+pgi_building_red_cross       76.775219          30.764706
+pgi_building_red_cross       76.775127          30.764816
+pgi_building_red_cross       76.774992          30.764727
+pgi_building_red_cross       76.774806          30.764983
+pgi_building_red_cross       76.774951          30.765059
+pgi_building_red_cross       76.774838          30.765215
+pgi_building_red_cross       76.774515          30.765037
+pgi_building_red_cross       76.774555          30.764992
+pgi_building_red_cross       76.774510          30.764963
+pgi_building_red_cross       76.774614          30.764819
+pgi_building_red_cross       76.774477          30.764744
+pgi_building_red_cross       76.774387          30.764887
+pgi_building_red_cross       76.774010          30.764684
+red_cross_2                  76.774024          30.764036
+red_cross_2                  76.774177          30.764115
+red_cross_2                  76.773958          30.764417
+red_cross_2                  76.773795          30.764338
+red_cross_2                  76.774024          30.764036
+small_animal_house           76.773069          30.764091
+small_animal_house           76.773306          30.763761
+small_animal_house           76.773462          30.763831
+small_animal_house           76.773219          30.764168
+small_animal_house           76.773069          30.764091
+advanced_neuroscience_center 76.775440          30.766162
+advanced_neuroscience_center 76.775543          30.766203
+advanced_neuroscience_center 76.775575          30.766152
+advanced_neuroscience_center 76.775652          30.766175
+advanced_neuroscience_center 76.775695          30.766110
+advanced_neuroscience_center 76.775968          30.766233
+advanced_neuroscience_center 76.775747          30.766579
+advanced_neuroscience_center 76.775699          30.766558
+advanced_neuroscience_center 76.775637          30.766643
+advanced_neuroscience_center 76.775696          30.766661
+advanced_neuroscience_center 76.775640          30.766749
+advanced_neuroscience_center 76.775591          30.766730
+advanced_neuroscience_center 76.775463          30.766901
+advanced_neuroscience_center 76.775491          30.766913
+advanced_neuroscience_center 76.775223          30.767311
+advanced_neuroscience_center 76.775112          30.767260
+advanced_neuroscience_center 76.775145          30.767191
+advanced_neuroscience_center 76.775045          30.767153
+advanced_neuroscience_center 76.774976          30.767217
+advanced_neuroscience_center 76.774783          30.767117
+advanced_neuroscience_center 76.774882          30.766979
+advanced_neuroscience_center 76.774995          30.767034
+advanced_neuroscience_center 76.775196          30.766768
+advanced_neuroscience_center 76.775266          30.766673
+advanced_neuroscience_center 76.775362          30.766720
+advanced_neuroscience_center 76.775455          30.766570
+advanced_neuroscience_center 76.775577          30.766623
+advanced_neuroscience_center 76.775478          30.766770
+advanced_neuroscience_center 76.775360          30.766725
+advanced_neuroscience_center 76.775270          30.766671
+advanced_neuroscience_center 76.775438          30.766424
+advanced_neuroscience_center 76.775309          30.766363
+advanced_neuroscience_center 76.775440          30.766162
+pgi_audi                     76.775323          30.767484
+pgi_audi                     76.775435          30.767549
+pgi_audi                     76.775408          30.767581
+pgi_audi                     76.775471          30.767619
+pgi_audi                     76.775453          30.767653
+pgi_audi                     76.775588          30.767720
+pgi_audi                     76.775520          30.767815
+pgi_audi                     76.775384          30.767748
+pgi_audi                     76.775473          30.767627
+pgi_audi                     76.775406          30.767589
+pgi_audi                     76.775752          30.767767
+pgi_audi                     76.775831          30.767768
+pgi_audi                     76.775816          30.767692
+pgi_audi                     76.775920          30.767681
+pgi_audi                     76.775928          30.767725
+pgi_audi                     76.775984          30.767709
+pgi_audi                     76.775983          30.767764
+pgi_audi                     76.776129          30.767738
+pgi_audi                     76.776194          30.767964
+pgi_audi                     76.775997          30.768003
+pgi_audi                     76.775967          30.767901
+pgi_audi                     76.775886          30.767910
+pgi_audi                     76.775771          30.768059
+pgi_audi                     76.775719          30.767893
+pgi_audi                     76.775769          30.767876
+pgi_audi                     76.775727          30.767760
+pgi_audi                     76.775585          30.767939
+pgi_audi                     76.775259          30.767791
+pgi_audi                     76.775287          30.767761
+pgi_audi                     76.775227          30.767735
+pgi_audi                     76.775277          30.767677
+pgi_audi                     76.775261          30.767665
+pgi_audi                     76.775306          30.767605
+pgi_audi                     76.775194          30.767554
+pgi_audi                     76.775212          30.767512
+pgi_audi                     76.775194          30.767502
+pgi_audi                     76.775384          30.767229
+pgi_audi                     76.775629          30.767351
+pgi_audi                     76.775577          30.767418
+pgi_audi                     76.775527          30.767406
+pgi_audi                     76.775508          30.767434
+pgi_audi                     76.775391          30.767373
+pgi_audi                     76.775323          30.767484
+pgi_building_2               76.774542          30.766419
+pgi_building_2               76.774647          30.766398
+pgi_building_2               76.774794          30.766449
+pgi_building_2               76.774772          30.766502
+pgi_building_2               76.774893          30.766549
+pgi_building_2               76.774931          30.766512
+pgi_building_2               76.775069          30.766588
+pgi_building_2               76.774919          30.766824
+pgi_building_2               76.774774          30.766754
+pgi_building_2               76.774804          30.766681
+pgi_building_2               76.774691          30.766633
+pgi_building_2               76.774634          30.766701
+pgi_building_2               76.774534          30.766654
+pgi_building_2               76.774503          30.766633
+pgi_building_2               76.774516          30.766619
+pgi_building_2               76.774459          30.766626
+pgi_building_2               76.774450          30.766580
+pgi_building_2               76.774488          30.766568
+pgi_building_2               76.774460          30.766556
+pgi_building_2               76.774542          30.766419
+pgi_building_3               76.774287          30.767264
+pgi_building_3               76.774420          30.767072
+pgi_building_3               76.774823          30.767275
+pgi_building_3               76.774678          30.767486
+pgi_building_3               76.774766          30.767529
+pgi_building_3               76.774733          30.767588
+pgi_building_3               76.774579          30.767496
+pgi_building_3               76.774673          30.767367
+pgi_building_3               76.774630          30.767342
+pgi_building_3               76.774682          30.767253
+pgi_building_3               76.774635          30.767221
+pgi_building_3               76.774565          30.767303
+pgi_building_3               76.774516          30.767275
+pgi_building_3               76.774460          30.767348
+pgi_building_3               76.774287          30.767264
+pgi_sbi                      76.774368          30.765419
+pgi_sbi                      76.774472          30.765484
+pgi_sbi                      76.774545          30.765404
+pgi_sbi                      76.774625          30.765446
+pgi_sbi                      76.774564          30.765533
+pgi_sbi                      76.774668          30.765588
+pgi_sbi                      76.774604          30.765665
+pgi_sbi                      76.774511          30.765611
+pgi_sbi                      76.774455          30.765694
+pgi_sbi                      76.774448          30.765699
+pgi_sbi                      76.774337          30.765639
+pgi_sbi                      76.774406          30.765561
+pgi_sbi                      76.774316          30.765513
+pgi_sbi                      76.774368          30.765419      
+
+[SYMBOLS]
+;;Gage           X-Coord            Y-Coord           
+;;-------------- ------------------ ------------------
+rg_monsoon_2024  76.772             30.765            
+
